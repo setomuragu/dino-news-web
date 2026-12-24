@@ -3,5 +3,10 @@
 @tailwind utilities;
 
 body {
-  @apply bg-gray-900 text-gray-100;
+  @apply bg-sky text-ink font-sans;
+}
+
+:focus-visible {
+  outline: 3px solid #0b1f42;
+  outline-offset: 3px;
 }

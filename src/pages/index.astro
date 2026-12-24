@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import NewsCard from '../components/NewsCard.astro';
 import type { Article } from '../components/NewsCard.astro';
 import Pagination from '../components/Pagination.astro';
+import { findCreature } from '../lib/creatures';
 
 // Fetching data from the worker API
 const page = parseInt(Astro.url.searchParams.get('page') || '1');
@@ -44,46 +45,53 @@ try {
   totalPages = 1;
   currentPage = 1;
 }
+
+const CARD_COLORS = ['#7fd0ff', '#ffc530', '#37c6a5', '#ff8fc0', '#ff9a3d', '#a6dc4a', '#c9a2ff', '#ffe45c'];
+
+const items = articles.map((article) => ({ article, creature: findCreature(article.title_en, article.id) }));
+const withPicture = items.filter((item) => item.creature);
+const textOnly = items.filter((item) => !item.creature);
+
+// 첫 페이지에서만, 그림이 있는 가장 최신 기사를 크게 보여줍니다.
+const isFrontPage = currentPage === 1 && source === 'all' && !searchQuery;
+const lead = isFrontPage ? withPicture.shift() : undefined;
 ---
 
 <Layout title="Dinosaur News">
   <Header />
 
-  <main class="container mx-auto px-4 py-8">
-    <div class="mb-8 max-w-xl mx-auto">
-      <form action="/" method="GET" class="flex gap-2">
-        <input 
-          type="text" 
-          name="q" 
-          value={searchQuery}
-          placeholder="Search news (e.g. T. rex, fossil, Cretaceous)"
-          class="flex-1 px-4 py-2 bg-gray-800 text-white border border-gray-700 rounded-lg focus:outline-none focus:border-blue-500"
-        />
-        <button type="submit" class="px-6 py-2 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors">
-          Search
-        </button>
-      </form>
-    </div>
-
+  <main class="max-w-[1200px] mx-auto px-4 sm:px-8 xl:px-0 pb-12">
     {error && (
-      <div class="text-center text-red-400 bg-gray-800 border border-red-500 p-4 rounded-lg mb-6">
+      <div class="text-center bg-white border-4 border-coral p-4 rounded-2xl mb-6">
         <p><strong>Error!</strong></p>
         <p>{error}</p>
       </div>
     )}
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {articles && articles.length > 0 ? articles.map(article => (
-        <NewsCard article={article} />
-      )) : (
-        <div class="col-span-full text-center py-12">
-          <p class="text-xl">No results found.</p>
-          <p class="text-gray-500">Try a different search term.</p>
-        </div>
-      )}
-    </div>
+    {items.length === 0 && (
+      <div class="text-center py-16 text-white">
+        <p class="font-display text-3xl">No results found.</p>
+        <p class="mt-2 font-semibold">Try a different search term.</p>
+      </div>
+    )}
 
-    {articles && totalPages > 1 && (
+    {lead && <NewsCard article={lead.article} creature={lead.creature} lead />}
+
+    {withPicture.length > 0 && (
+      <div class:list={['grid sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-6', lead && 'mt-9']}>
+        {withPicture.map(({ article, creature }, i) => (
+          <NewsCard article={article} creature={creature} color={CARD_COLORS[i % CARD_COLORS.length]} />
+        ))}
+      </div>
+    )}
+
+    {textOnly.length > 0 && (
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-4 mt-9">
+        {textOnly.map(({ article }) => <NewsCard article={article} creature={null} />)}
+      </div>
+    )}
+
+    {totalPages > 1 && (
        <Pagination page={currentPage} totalPages={totalPages} source={source} searchQuery={searchQuery} />
     )}
   </main>

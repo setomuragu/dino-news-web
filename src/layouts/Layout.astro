@@ -22,6 +22,8 @@ const CF_BEACON_TOKEN = '799be1aaad104198a31ed68efd5c7c6e';
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito+Sans:wght@400;600;700;800&display=swap" />
 		<title>{title}</title>
 		{import.meta.env.PROD && CF_BEACON_TOKEN && (
 			<script
@@ -32,19 +34,18 @@ const CF_BEACON_TOKEN = '799be1aaad104198a31ed68efd5c7c6e';
 			/>
 		)}
 	</head>
-	<body class="min-h-screen flex flex-col bg-gray-900 text-gray-100">
+	<body class="min-h-screen flex flex-col">
 		<div class="flex-grow">
 			<slot />
 		</div>
-		<footer class="bg-gray-950 border-t border-gray-800 mt-12 py-8 text-center text-gray-400">
-			<div class="container mx-auto px-4">
-				<p class="mb-2">Built by yorocorome</p>
-				<div class="flex justify-center gap-4 text-sm">
-					<a href="mailto:yorocorome@gmail.com" class="hover:text-blue-400 transition-colors">
+		<footer class="bg-ink text-white py-6">
+			<div class="max-w-[1200px] mx-auto px-4 sm:px-8 xl:px-0 flex flex-wrap justify-between gap-x-6 gap-y-3">
+				<p>Built by yorocorome</p>
+				<div class="flex flex-wrap gap-x-6 gap-y-3">
+					<a href="mailto:yorocorome@gmail.com" class="hover:underline">
 						yorocorome@gmail.com
 					</a>
-					<span class="text-gray-600">|</span>
-					<a href="https://github.com/yorocorome" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400 transition-colors">
+					<a href="https://github.com/yorocorome" target="_blank" rel="noopener noreferrer" class="hover:underline">
 						GitHub
 					</a>
 				</div>
