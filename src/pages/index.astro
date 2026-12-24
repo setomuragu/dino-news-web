@@ -5,6 +5,9 @@ import NewsCard from '../components/NewsCard.astro';
 import type { Article } from '../components/NewsCard.astro';
 import Pagination from '../components/Pagination.astro';
 import { findCreature } from '../lib/creatures';
+import { getLang, TEXT } from '../lib/i18n';
+
+const t = TEXT[getLang(Astro.url)];
 
 // Fetching data from the worker API
 const page = parseInt(Astro.url.searchParams.get('page') || '1');
@@ -35,7 +38,7 @@ try {
   currentPage = data.page;
 } catch (e: any) {
   console.error(e);
-  error = '아티클을 가져오는 데 실패했습니다. API가 실행 중인지 확인하세요.';
+  error = t.error;
 
   // Provide dummy data on error to allow UI to render
   articles = [
@@ -57,21 +60,21 @@ const isFrontPage = currentPage === 1 && source === 'all' && !searchQuery;
 const lead = isFrontPage ? withPicture.shift() : undefined;
 ---
 
-<Layout title="Dinosaur News">
+<Layout title={t.siteName}>
   <Header />
 
   <main class="max-w-[1200px] mx-auto px-4 sm:px-8 xl:px-0 pb-12">
     {error && (
       <div class="text-center bg-white border-4 border-coral p-4 rounded-2xl mb-6">
-        <p><strong>Error!</strong></p>
+        <p><strong>{t.errorTitle}</strong></p>
         <p>{error}</p>
       </div>
     )}
 
     {items.length === 0 && (
       <div class="text-center py-16 text-white">
-        <p class="font-display text-3xl">No results found.</p>
-        <p class="mt-2 font-semibold">Try a different search term.</p>
+        <p class="font-display text-3xl">{t.noResults}</p>
+        <p class="mt-2 font-semibold">{t.tryAgain}</p>
       </div>
     )}
 

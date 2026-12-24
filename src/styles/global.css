@@ -10,3 +10,8 @@ body {
   outline: 3px solid #0b1f42;
   outline-offset: 3px;
 }
+
+/* 한국어는 단어 중간에서 줄이 바뀌면 읽기 어렵습니다. */
+:lang(ko) {
+  word-break: keep-all;
+}

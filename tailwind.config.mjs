@@ -13,8 +13,8 @@ export default {
         coral: '#ff5a4f',
       },
       fontFamily: {
-        display: ['"Lilita One"', '"Arial Black"', 'sans-serif'],
-        sans: ['"Nunito Sans"', 'system-ui', 'sans-serif'],
+        display: ['"Lilita One"', '"Black Han Sans"', '"Arial Black"', 'sans-serif'],
+        sans: ['"Nunito Sans"', '"Noto Sans KR"', 'system-ui', 'sans-serif'],
       },
     },
   },

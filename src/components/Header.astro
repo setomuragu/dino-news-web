@@ -1,23 +1,42 @@
 ---
 // src/components/Header.astro
+import { getLang, TEXT } from '../lib/i18n';
+
 const searchQuery = Astro.url.searchParams.get('q') || '';
+const lang = getLang(Astro.url);
+const t = TEXT[lang];
+
+// 보던 페이지와 검색어를 유지한 채 언어만 바꿉니다.
+const switchParams = new URLSearchParams(Astro.url.searchParams);
+if (lang === 'ko') switchParams.delete('lang');
+else switchParams.set('lang', 'ko');
+const switchUrl = `/?${switchParams}`;
 ---
 <header class="max-w-[1200px] mx-auto px-4 sm:px-8 xl:px-0 pt-6 pb-5 flex flex-wrap items-center justify-between gap-4">
   <h1 class="font-display text-[40px] sm:text-[46px] leading-none text-white">
-    <a href="/">Dinosaur News</a>
+    <a href={lang === 'ko' ? '/?lang=ko' : '/'}>{t.siteName}</a>
   </h1>
 
+  <a
+    href={switchUrl}
+    lang={lang === 'ko' ? 'en' : 'ko'}
+    class="inline-flex items-center h-11 px-3.5 rounded-xl text-white font-bold border-2 border-white hover:bg-white hover:text-ink sm:ml-auto"
+  >
+    {lang === 'ko' ? 'English' : '한국어'}
+  </a>
+
   <form action="/" method="GET" role="search" class="flex gap-2 w-full sm:w-[360px]">
+    {lang === 'ko' && <input type="hidden" name="lang" value="ko" />}
     <input
       type="search"
       name="q"
       value={searchQuery}
-      aria-label="Search dinosaur news"
-      placeholder="T. rex, fossil, Cretaceous"
+      aria-label={t.searchLabel}
+      placeholder={t.placeholder}
       class="flex-1 min-w-0 h-11 px-3.5 rounded-xl bg-white text-ink placeholder:text-ink/70"
     />
     <button type="submit" class="h-11 px-[18px] rounded-xl bg-ink text-white font-bold hover:bg-deep">
-      Search
+      {t.search}
     </button>
   </form>
 </header>

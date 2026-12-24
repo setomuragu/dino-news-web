@@ -1,5 +1,7 @@
 ---
 // src/components/Pagination.astro
+import { getLang, TEXT } from '../lib/i18n';
+
 interface Props {
   page: number;
   totalPages: number;
@@ -8,6 +10,8 @@ interface Props {
 }
 
 const { page, totalPages, source = 'all', searchQuery = '' } = Astro.props;
+const lang = getLang(Astro.url);
+const t = TEXT[lang];
 
 const createUrl = (p: number) => {
   const params = new URLSearchParams();
@@ -20,23 +24,26 @@ const createUrl = (p: number) => {
   if (searchQuery) {
     params.set('q', searchQuery);
   }
+  if (lang === 'ko') {
+    params.set('lang', lang);
+  }
   const queryString = params.toString();
   return queryString ? `?${queryString}` : '/';
 }
 ---
 
-<nav aria-label="Pages" class="flex flex-wrap items-center justify-between gap-4 mt-7 text-white font-bold">
-  <span>Page {page} of {totalPages}</span>
+<nav aria-label={t.pages} class="flex flex-wrap items-center justify-between gap-4 mt-7 text-white font-bold">
+  <span>{t.pageOf(page, totalPages)}</span>
 
   <div class="flex flex-wrap gap-3">
     {page > 1 && (
       <a href={createUrl(page - 1)} class="inline-flex items-center min-h-[44px] px-[22px] rounded-xl bg-white text-ink hover:underline">
-        Newer stories
+        {t.newer}
       </a>
     )}
     {page < totalPages && (
       <a href={createUrl(page + 1)} class="inline-flex items-center min-h-[44px] px-[22px] rounded-xl bg-sun text-ink hover:underline">
-        Older stories
+        {t.older}
       </a>
     )}
   </div>
