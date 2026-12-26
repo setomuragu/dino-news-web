@@ -10,7 +10,8 @@ const t = TEXT[lang];
 const switchParams = new URLSearchParams(Astro.url.searchParams);
 if (lang === 'ko') switchParams.delete('lang');
 else switchParams.set('lang', 'ko');
-const switchUrl = `/?${switchParams}`;
+const switchQuery = switchParams.toString();
+const switchUrl = switchQuery ? `/?${switchQuery}` : '/';
 ---
 <header class="max-w-[1200px] mx-auto px-4 sm:px-8 xl:px-0 pt-6 pb-5 flex flex-wrap items-center justify-between gap-4">
   <h1 class="font-display text-[40px] sm:text-[46px] leading-none text-white">
